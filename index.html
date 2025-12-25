@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Notre Noël</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    color: #ffffff;
+    background-color: #0e2238;
+    overflow-x: hidden;
+}
+
+/* ❄️ Neige légère */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 10px;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+@keyframes fall { to { transform: translateY(110vh); } }
+
+/* Sections */
+section {
+    min-height: 100vh;
+    padding: 80px 12%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeUp 1.2s ease both;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Panels plus chaleureux */
+.panel {
+    background: rgba(20, 47, 77, 0.85);
+    border-radius: 35px 20px 35px 20px;
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 900px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    backdrop-filter: blur(5px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+/* Titres */
+h1, h2 { font-family: 'Playfair Display', serif; color: #f5d48e; }
+
+h1 {
+    font-size: 4em;
+    animation: glow 3s ease-in-out infinite alternate;
+    position: relative;
+}
+@keyframes glow { from { text-shadow: 0 0 5px rgba(245,212,142,0.4); } to { text-shadow: 0 0 15px rgba(245,212,142,0.9); } }
+
+/* Guirlande */
+h1::after {
+    content: "✨ ✨ ✨ ✨ ✨";
+    display: block;
+    font-size: 0.4em;
+    margin-top: 10px;
+}
+
+h2 { font-size: 2.4em; margin-bottom: 30px; }
+
+.center { text-align: center; }
+
+.subtitle { font-size: 1.3em; margin-top: 20px; color: #f8e7c3; }
+
+/* Grilles */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 18px;
+}
+
+/* Cartes plus h */
+.card {
+    background: rgba(27, 59, 95, 0.85);
+    border-radius: 25px 15px 25px 15px;
+    padding: 18px;
+    text-align: center;
+    border: 1px solid rgba(245,212,142,0.2);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* 💗 Mots importants */
+.highlight { color: #ffd6e8; text-shadow: 0 0 10px rgba(255,214,232,0.8); }
+
+/* Boutons */
+button {
+    background-color: #b52a2a;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+button:hover { transform: scale(1.05); }
+button.correct { background-color: #2ecc71 !important; }
+button.wrong { background-color: #e74c3c !important; }
+button:disabled { cursor: default; opacity: 0.9; }
+
+/* Inputs */
+input {
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+    text-align: center;
+    font-size: 1em;
+}
+
+/* Quiz */
+.quiz-question { margin-bottom: 35px; }
+.quiz-question button { display: block; width: 100%; }
+
+/* Secret */
+#secret { display: none; margin-top: 40px; }
+
+/* 🎄 Message 24 décembre */
+#noelMessage {
+    display: none;
+    cursor: pointer;
+    text-align: center;
+    font-size: 1.4em;
+    color: #ffd6e8;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 50px;
+    background-color: #0b1c2d;
+    font-size: 1.3em;
+    color: #f5d48e;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2022/12/12/audio_8c6d9bb8d1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ACCUEIL -->
+<section class="center">
+    <div class="panel">
+        <h1>Joyeux Noël <span class="highlight">Saphira</span> 🎄✨</h1>
+        <div class="subtitle">Voilà mon cadeau pour <span class="highlight">toi</span></div>
+    </div>
+</section>
+
+<!-- QUALITÉS -->
+<section>
+    <div class="panel">
+        <h2>Tout ce que j’aime chez toi ❤️</h2>
+        <div class="grid">
+            <div class="card">Douce</div><div class="card">Bienveillante</div><div class="card">Attentionnée</div>
+            <div class="card">Élégante</div><div class="card">Sincère</div><div class="card">Inspirante</div>
+            <div class="card">Unique</div><div class="card">Patiente</div><div class="card">Précieuse</div>
+            <div class="card">Magnifique</div><div class="card">Calme</div><div class="card">Admirable</div>
+            <div class="card">Brillante</div><div class="card">Captivante</div><div class="card">Intelligente</div>
+            <div class="card">Apaisante</div><div class="card">Attachante</div><div class="card">Fidèle</div>
+            <div class="card">Humaine</div><div class="card">Merveilleuse</div><div class="card">Rassurante</div>
+            <div class="card">Réconfortante</div><div class="card">Touchante</div><div class="card">Généreuse</div>
+        </div>
+    </div>
+</section>
+
+<!-- RESSENTIS -->
+<section>
+    <div class="panel">
+        <h2>Ce que je ressens avec toi 💞</h2>
+        <div class="grid">
+            <div class="card">Amour</div><div class="card">Compréhension</div><div class="card">Joie</div>
+            <div class="card">Confiance</div><div class="card">Apaisement</div><div class="card">Complicité</div>
+            <div class="card">Tendresse</div><div class="card">Être chez moi</div><div class="card">Motivation</div>
+            <div class="card">Passion</div><div class="card">Douceur</div><div class="card">Sécurité</div>
+        </div>
+    </div>
+</section>
+
+<!-- NOEL -->
+<section class="center">
+    <div class="panel">
+        <h2>Pourquoi ce Noël est spécial ?</h2>
+        <p style="font-size:1.4em;">
+            Cette année est unique, car c’est notre <strong>premier Noël ensemble</strong>. Pour le peu de moment passé ensemble, les rires et bons moment.. je veux te montrer à quel point tu comptes pour moi. Ce Noël n’est pas seulement un cadeau, c’est un souvenir que je t'offre. <br>
+            <strong>Je t'aime.</strong>
+        </p>
+    </div>
+</section>
+
+
+<!-- SECRET -->
+<section class="center">
+    <div class="panel">
+        <h2>👀 mmmh..</h2>
+        <input type="password" id="pwd" placeholder="Mot de passe"><br><br>
+        <button onclick="checkPwd()">Voir</button>
+
+        <div id="secret">
+            <p style="font-size:1.3em;">
+                Ce Noël est spécial parce que je le fais avec toi.<br>
+                À tes côtés, tout est plus doux.<br>
+                Tu me fais me sentir bien, aimé,<br>
+                et exactement avec qui je dois être.<br><br>
+                <strong>Je t’aime.</strong>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- QUIZ -->
+<section>
+    <div class="panel">
+        <h2 class="center">Es-ce que tu me connais bien ? 👀</h2>
+
+        <div class="quiz-question" data-correct="1">
+            <p>Quand je suis avec toi, je me sens surtout :</p>
+            <button>Stressé</button>
+            <button>Exactement à ma place ❤️</button>
+            <button>Bien</button>
+            <button>Normal</button>
+        </div>
+
+        <div class="quiz-question" data-correct="0">
+            <p>Ce que j’aime le plus faire avec toi :</p>
+            <button>Tout, tant que c’est avec toi ❤️</button>
+            <button>Parler de tout et de rien</button>
+            <button>Rire pour rien</button>
+            <button>Voc avec toi</button>
+        </div>
+
+        <div class="quiz-question" data-correct="3">
+            <p>Ce que tu m’apportes au quotidien :</p>
+            <button>Du calme</button>
+            <button>De la joie</button>
+            <button>De la motivation</button>
+            <button>Tout ça à la fois 💖</button>
+        </div>
+
+        <div class="quiz-question" data-correct="0">
+            <p>Ce Noël avec toi est :</p>
+            <button>Inoubliable ✨</button>
+            <button>Classique</button>
+            <button>Chaleureux</button>
+            <button>Froid</button>
+        </div>
+
+        <div class="quiz-question" data-correct="2">
+            <p>La chose que je préfère chez toi :</p>
+            <button>Ton sourire</button>
+            <button>Ta façon d’être</button>
+            <button>Impossible de choisir ❤️</button>
+            <button>Ta gentillesse</button>
+        </div>
+
+        <div class="quiz-question" data-correct="2">
+            <p>Est-ce que tu sais à quel point tu comptes pour moi ?</p>
+            <button>Oui</button>
+            <button>Oui beaucoup</button>
+            <button>Plus que tu ne le penses</button>
+        </div>
+
+        <p id="quizSuccess" style="display:none; font-size:1.3em; text-align:center;">
+        Tu me connais… et je t’aime beaucoup beaucoup <3
+        </p>
+    </div>
+</section>
+
+<!-- 🎄 24 décembre -->
+<section class="center">
+    <div class="panel">
+        <h2>🎁 Une surprise arrive le 24 Décembre..</h2>
+        <p id="noelMessage">Clique ici ce soir</p>
+        <p id="hiddenNoel" style="display:none;">
+        Tiens, une déco Discord au choix ❤️
+        </p>
+    </div>
+</section>
+
+<footer>
+Joyeux Noël Saphira,<br>
+même si tu manges des croquettes pour chien :)
+</footer>
+
+<script>
+// ❄️ neige
+for(let i=0;i<40;i++){
+ let s=document.createElement("div");
+ s.className="snowflake";
+ s.innerHTML="❄";
+ s.style.left=Math.random()*100+"vw";
+ s.style.animationDuration=5+Math.random()*10+"s";
+ s.style.fontSize=8+Math.random()*12+"px";
+ document.body.appendChild(s);
+}
+
+// Secret
+let tries = 0;
+const hints = [
+    "Indice : c’est un prénom",
+    "Indice : Personnage principal d'un film",
+    "Indice : ça commence par un C",
+    "Indice : tu connais déjà la réponse"
+];
+function checkPwd() {
+    const pwd = document.getElementById("pwd").value;
+    if (pwd === "Coraline") {
+        document.getElementById("secret").style.display = "block";
+    } else {
+        if (tries < hints.length) { alert(hints[tries]); }
+        else { alert("tu l’as ❤️"); }
+        tries++;
+    }
+}
+
+// Quiz
+let correctCount=0;
+document.querySelectorAll('.quiz-question').forEach(q=>{
+ const c=+q.dataset.correct;
+ const b=q.querySelectorAll('button');
+ b.forEach((btn,i)=>{
+  btn.onclick=()=>{
+   b.forEach(x=>x.disabled=true);
+   if(i===c){btn.classList.add("correct");correctCount++;}
+   else{btn.classList.add("wrong");b[c].classList.add("correct");}
+   if(correctCount===6)document.getElementById("quizSuccess").style.display="block";
+  }
+ });
+});
+
+// 🎄 24 décembre
+const now=new Date();
+if(now.getDate()===25 && now.getHours()>=0){
+ document.getElementById("noelMessage").style.display="block";
+ document.getElementById("noelMessage").onclick=()=>{
+  document.getElementById("hiddenNoel").style.display="block";
+ };
+}
+</script>
+
+</body>
+</html>
